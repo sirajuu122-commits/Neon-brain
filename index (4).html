@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEON BRAIN: Ultimate Combined Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <div class="brand">NEON BRAIN: ULTIMATE COMBINED EDITION</div>
+      <div class="subtitle">40-QUESTION MEGA ARENA • 5 PURE-LOGIC ROUNDS</div>
+    </div>
+    <div class="live-hud">
+      <div class="hud-pill">ANSWERED: <strong id="hud-answered">0 / 40</strong></div>
+      <div class="hud-pill score-pill">LIVE SCORE: <strong id="hud-score">0 / 40</strong></div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SETUP & OVERVIEW PANEL -->
+    <section id="setup-view" class="panel active">
+      <div class="card cyan-border">
+        <h2 class="cyan-text">WELCOME TO THE COMBINED NEON BRAIN ARENA!</h2>
+        <p class="intro-copy">5 High-Energy Pure-Logic Rounds with Instant Anti-Cheat Locking &amp; Live Score Calculation:</p>
+        <ol class="round-list">
+          <li><strong>Round 1 — Cipher &amp; Codebreaker (Q1–Q8):</strong> Decrypt Caesar letter shifts &amp; numeric A1Z26 codes.</li>
+          <li><strong>Round 2 — Number Logic (Q9–Q16):</strong> Crack geometric, quadratic, Fibonacci, and alternating sequences.</li>
+          <li><strong>Round 3 — Pattern &amp; Matrix (Q17–Q24):</strong> Mentally rotate or mirror-flip 2x2 spatial grids.</li>
+          <li><strong>Round 4 — Word Anagrams (Q25–Q32):</strong> Unscramble jumbled letters using targeted clues.</li>
+          <li><strong>Round 5 — Lateral Riddles (Q33–Q40):</strong> Outsmart tricky lateral-thinking &amp; deductive mysteries.</li>
+        </ol>
+        <p class="green-note">AUTO-SCORE &amp; ANTI-CHEAT ENGINE: Every click permanently locks your choice and updates all Round Scores, Accuracy %, and Arena Rank in real time!</p>
+      </div>
+
+      <div class="card">
+        <h3 class="pink-text">CHALLENGER SETUP &amp; ARCADE SETTINGS</h3>
+        <div class="setup-grid">
+          <div class="field-group">
+            <label for="player1">Player 1 Name:</label>
+            <input type="text" id="player1" value="Player 1" class="cyan-input" />
+          </div>
+          <div class="field-group">
+            <label for="player2">Player 2 Name:</label>
+            <input type="text" id="player2" value="Player 2" class="pink-input" />
+          </div>
+          <div class="field-group">
+            <label for="difficulty">Difficulty:</label>
+            <select id="difficulty" class="cyan-input">
+              <option value="Hacker (40Q Marathon)">Hacker (40Q Marathon)</option>
+              <option value="Cyber Operative (Standard)">Cyber Operative (Standard)</option>
+              <option value="Grandmaster (Blitz)">Grandmaster (Blitz)</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="gamemode">Game Mode:</label>
+            <select id="gamemode" class="pink-input">
+              <option value="Combined Arena">Combined Arena (Solo)</option>
+              <option value="Head-to-Head Duel">Head-to-Head Duel</option>
+            </select>
+          </div>
+        </div>
+        <div class="action-row">
+          <button id="start-arena-btn" class="btn cyan-btn">START ROUND 1: CIPHERS (Q1–Q8) -&gt;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ ARENA PANEL -->
+    <section id="arena-view" class="panel">
+      <nav class="round-tabs" id="round-tabs">
+        <button class="tab-btn active" data-round="1">Round 1: Ciphers</button>
+        <button class="tab-btn" data-round="2">Round 2: Numbers</button>
+        <button class="tab-btn" data-round="3">Round 3: Matrix</button>
+        <button class="tab-btn" data-round="4">Round 4: Anagrams</button>
+        <button class="tab-btn" data-round="5">Round 5: Riddles</button>
+        <button class="tab-btn scoreboard-tab" data-round="scoreboard">Scoreboard &amp; Key</button>
+      </nav>
+
+      <div id="questions-container"></div>
+
+      <div class="nav-footer">
+        <button id="prev-round-btn" class="btn outline-btn">&lt;- Previous</button>
+        <button id="next-round-btn" class="btn cyan-btn">Next Round -&gt;</button>
+      </div>
+    </section>
+
+    <!-- SCOREBOARD & SEALED ANSWER KEY PANEL -->
+    <section id="scoreboard-view" class="panel">
+      <div class="card cyan-border">
+        <h2 class="cyan-text">COMBINED ROUND &amp; TOTAL SCOREBOARD (40 POINTS)</h2>
+        <div class="score-table">
+          <div class="score-row">
+            <span>Round 1: Cipher &amp; Codebreaker (Q1–Q8)</span>
+            <span class="score-val cyan-text" id="r1-score">0 / 8</span>
+          </div>
+          <div class="score-row">
+            <span>Round 2: Number Logic &amp; Traps (Q9–Q16)</span>
+            <span class="score-val purple-text" id="r2-score">0 / 8</span>
+          </div>
+          <div class="score-row">
+            <span>Round 3: Pattern &amp; Matrix (Q17–Q24)</span>
+            <span class="score-val amber-text" id="r3-score">0 / 8</span>
+          </div>
+          <div class="score-row">
+            <span>Round 4: Word Anagrams (Q25–Q32)</span>
+            <span class="score-val green-text" id="r4-score">0 / 8</span>
+          </div>
+          <div class="score-row">
+            <span>Round 5: Lateral Riddles (Q33–Q40)</span>
+            <span class="score-val pink-text" id="r5-score">0 / 8</span>
+          </div>
+          <div class="score-row divider-top">
+            <strong>QUESTIONS ANSWERED</strong>
+            <strong class="cyan-text" id="total-answered">0 / 40</strong>
+          </div>
+          <div class="score-row">
+            <strong class="pink-text">GRAND TOTAL SCORE</strong>
+            <strong class="pink-text" id="grand-total">0 / 40</strong>
+          </div>
+          <div class="score-row">
+            <strong class="green-text">ACCURACY PERCENTAGE</strong>
+            <strong class="green-text" id="accuracy-pct">0%</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card pink-border">
+        <h3 class="pink-text">LIVE PLAYER RANK &amp; SUMMARY</h3>
+        <p id="rank-summary" class="rank-banner">Start clicking answers — your score, accuracy %, and rank update automatically!</p>
+        <p class="tier-legend">
+          36–40 pts (90%+): GRANDMASTER NEON ARCHITECT &nbsp;|&nbsp;
+          28–35 pts (70–89%): CYBER TACTICIAN &nbsp;|&nbsp;
+          20–27 pts (50–69%): LOGIC OPERATIVE &nbsp;|&nbsp;
+          0–19 pts (&lt;50%): ROOKIE CODEBREAKER
+        </p>
+      </div>
+
+      <div class="action-row spread">
+        <button id="back-to-questions-btn" class="btn outline-btn">&lt;- Back to Questions</button>
+        <div class="btn-cluster">
+          <button id="finalize-btn" class="btn green-btn">FINALIZE SCORE &amp; UNLOCK KEY</button>
+          <button id="reset-btn" class="btn cyan-btn">RESET &amp; RELOCK ALL 40 QUESTIONS</button>
+        </div>
+      </div>
+
+      <div id="answer-key-box" class="card green-border">
+        <div class="key-header">
+          <h3 class="green-text">OFFICIAL ANSWER KEY (ALL 5 ROUNDS • Q1–Q40)</h3>
+          <span id="key-lock-badge" class="lock-badge locked">SEALED UNTIL FINALIZED</span>
+        </div>
+        <div id="sealed-overlay" class="sealed-box">
+          LOCKED UNTIL FINALIZED — Complete your run and click <strong>"FINALIZE SCORE &amp; UNLOCK KEY"</strong> above to reveal all 40 verified answers.
+        </div>
+        <div id="answer-key-grid" class="key-grid hidden"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Neon Brain: Ultimate Combined Edition • Answers permanently lock on click • Real-time Auto-Score Engine</span>
+  </footer>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
